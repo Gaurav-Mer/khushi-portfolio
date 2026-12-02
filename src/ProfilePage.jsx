@@ -57,7 +57,7 @@ function Resume() {
     </div>
     <section className="resume-work" aria-labelledby="project-experience">
       <h2 id="project-experience">Selected project experience</h2>
-      {Object.entries(caseStudies).map(([slug, study]) => <article className="resume-project" key={slug}>
+      {Object.entries(caseStudies).filter(([, study]) => study.facts.Role).map(([slug, study]) => <article className="resume-project" key={slug}>
         <div>
           <h3><a href={'/work/' + slug}>{study.name} <span aria-hidden="true">↗</span></a></h3>
           <p>{study.intro}</p>
